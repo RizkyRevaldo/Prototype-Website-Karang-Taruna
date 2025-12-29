@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karang Taruna - Unit 05</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;700&display=swap" rel="stylesheet">
+
+     <!-- feather icon -->
+      <script src="https://unpkg.com/feather-icons"></script>
+
+     <!-- feather icon -->
+    <!-- My style -->
+    
+</head>
+<body>
+
+    <!-- navbar start -->
+     <header class="header">
+        <a href="#" class="logo">KarangTaruna <span class="kt-name"> RW 05 Cengkareng Timur</span></a>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#activities">Kegiatan</a>
+            <a href="#anggota">Anggota</a>
+            <a href="#Kontak">Kontak</a>
+        </nav>
+
+        <div class="navbar-extra">
+        <a href="#" class="cta-button">Bergabung/Donasi</a>
+        <a href="#" id="menu-button"><i data-feather="menu"></i></a>
+        </div>
+     </header>
+    <!-- navbar end -->
+    <!-- Section Hero -->
+     <section class="hero" id="home">
+        <main class="content">
+            <h1>Pemuda Pelopor Masa Depan</h1>
+            <p>Karang Taruna RW 05 Cengkareng Timur adalah wadah untuk memperkuat peran serta pemuda dalam lingkungan sekitar</p>
+            <a href="#activities" class="cta-hero">Lihat Kegiatan Kami</a>
+        </main>
+     </section>
+     <!-- Section Hero -->
+      <!-- Section About -->
+       <section class="about" id="about">
+        <h2><span>Tentang</span> Kami</h2>
+        <div class="row">
+            <div class="about-img">
+                <img src="image/Santunan.png" alt="Tentang Kami">
+            </div>  
+            <div class="content"> 
+                <h3>Kenapa Karang Taruna RW 05?</h3>
+                <p>Karang Taruna RW 05 Cengkareng Timur bukan sekedar organisasi, melainkan rumah bagi pemuda untuk berkarya.</p>
+                <p>Kami berfokus pada pengembangan potensi pemuda, kegiatan sosial, dan menjaga kerukunan antar warga.</p>
+
+                <div class="visi-misi">
+                    <div class="visi">
+                        <h4>Visi</h4>
+                        <p>Menjadi Komunitas Pemuda yang Progresif, Kreatif, dan Berdaya dalam Menghadapi Tantangan Zaman dengan semangat Gotong Royong dan Inovasi.</p>
+                    </div>
+                    <div class="misi">
+                        <h4>Misi</h4>
+                        <ul>
+                            <li><i data-feather="check-circle"></i> Membangun jiwa kepemimpinan dan kemandirian dengan program pengembangan soft skill kewirausahaan dan kepemimpinan.</li>
+                            <li><i data-feather="check-circle"></i> Menjadikan teknologi sebagai alat perubahan positif Melalui edukasi literasi digital. Pemanfaatan media sosial dan inovasi berbasis teknologi.</li>
+                            <li><i data-feather="check-circle"></i> Menguatkan solidaritas sosial dan kepedulian lingkungan dengan aksi sosial kampanye peduli lingkungan dan program pemberdayaan masyarakat.</li>
+                            <li><i data-feather="check-circle"></i> Mewujudkan ruang kreatif bagi anak muda melalui event seni budaya, olahraga, dan komunitas hobi.</li>
+                            <li><i data-feather="check-circle"></i> Meningkatkan partisipasi pemuda dalam pembangunan desa/kota dengan keterlibatan dalam program pemerintah dan inisiatif sosial berbasis komunitas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </section>
+    <!-- Akhir Section about -->
+
+    <div id="activities-placeholder"></div>
+    <div id="anggota-placeholder"></div>
+
+    <!-- Section Kontak -->
+     <section class="contact" id="Kontak">
+        <h2><span>Kontak</span>Kami</h2>
+        <p class="sub-heading">Ada Pertanyaan atau ingin berdonasi? Hubungi Kami disini.</p>
+
+        <div class="row">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.92975231303703!2d106.732417048985!3d-6.147346827687321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7fa5a6237bb%3A0x309cd6329f7032ce!2sJl.%20Nurul%20Amal%207%2C%20Cengkareng%20Tim.%2C%20Kecamatan%20Cengkareng%2C%20Kota%20Jakarta%20Barat%2C%20Daerah%20Khusus%20Ibukota%20Jakarta%2011730!5e0!3m2!1sid!2sid!4v1766395081222!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+
+            <form action="kirim_pesan.php" method="POST">
+                <div class="input-group">
+                    <i data-feather="user"></i>
+                        <input type="text" name="nama" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="input-group">
+                    <i data-feather="mail"></i>
+                    <input type="text" name="kontak" placeholder="Email atau No HP" required>
+                </div>
+                <div class="input-group">
+                    <i data-feather="message-square"></i>
+                    <textarea name="pesan" placeholder="Tulis Pesan Anda disini" required></textarea>
+                </div>
+                <button type="submit" name="submit" class="btn">Kirim Pesan</button>
+            </form>
+        </div>
+     </section>
+
+     <footer>
+        <div class="socials">
+            <a href="https://www.instagram.com/karangtaruna_05cengtim?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i data-feather="instagram"></i></a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=karangtaruna05cengtim.com" target="_blank"><i data-feather="mail"></i></a>
+        </div>
+
+        <div class="links">
+            <a href="#home">Home</a>
+            <a href="#About">Tentang Kami</a>
+            <a href="#Kegiatan">Kegiatan</a>
+            <a href="#Kontak">Kontak</a>
+        </div>
+
+        <div class="credit">
+            <p>Created by <a href="">Rizky Revaldo</a>. | &copy; 2025 Karang Taruna RW 05.</p>
+        </div>
+    </footer>
+
+    <script>
+      feather.replace();
+    </script>
+</body>
+</html>
+    <!-- feather icon -->
+     <script>
+      feather.replace();
+    </script>   
+    <!-- feather icon -->
+     <script src="Index.js"></script>
+</body>
+</html>

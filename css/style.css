@@ -1,0 +1,520 @@
+:root {
+    --primary-color: #C00000;
+    --bg : #101010;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    text-decoration: none;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+/* Navbar */
+.header {
+    background-color: rgba(16,16,16,0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 7%;
+    border-bottom: 1px solid var(--primary-color);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 9999;
+}
+
+.header .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.header .logo span.kt-name {
+    color: var(--white);
+}
+
+.header .navbar a {
+    color: var(--white);
+    margin: 0 1rem;
+    font-size: 1rem;
+}
+
+.header .navbar a:hover {
+    color: var(--primary-color);
+}
+
+.header .navbar-extra .cta-button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+}
+
+#menu-button { display: none; }
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-image: url('../image/image.png'); 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: 1.4rem 7%;
+}
+
+.hero::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%; height: 100%;
+    background: linear-gradient(30deg, rgba(0,0,0,0.8) 20%, transparent 100%);
+    top: 0; left: 0;
+}
+
+.hero .content {
+    position: relative;
+    z-index: 1;
+    max-width: 60rem;
+}
+
+.hero .content h1 {
+    font-size: 3.5rem;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}   
+
+.hero .content .cta-hero {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+/* Tentang Kami */
+.about {
+    padding: 8rem 7% 2rem;
+}
+
+.about h2 {
+    text-align: center;
+    font-size: 2.6rem;
+    margin-bottom: 3rem;
+}
+
+.about h2 span { color: var(--primary-color); }
+
+.about .row {
+    display: flex;
+    background-color: #222;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.about .row .about-img { flex: 1 1 45rem; }
+
+.about .row .about-img img {
+    width: 100%;
+    mask-image: linear-gradient(to right, rgba(0,0,0,1) 85%, transparent);
+}
+
+.about .row .content { flex: 1 1 35rem; }
+
+.about .row .content h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+
+.about .row .content .visi-misi {
+    margin-top: 2rem;
+    border-top: 1px solid #444;
+    padding-top: 1rem;
+}
+
+.about .row .content h4 { color: var(--primary-color); margin-top: 1rem; }
+
+.about .row .content .misi ul { list-style: none; margin-top: 0.5rem; }
+
+.about .row .content .misi ul li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+}
+
+.about .row .content .misi ul li svg { color: var(--primary-color); width: 18px; }
+
+/* --- RESPONSIVE MOBILE START --- */
+@media (max-width: 768px) {
+    html {
+        font-size: 62.5%; 
+    }
+
+    #menu-button {
+        display: inline-block; 
+    }
+
+    /* Navbar Mobile */
+    .header .navbar {
+        position: absolute;
+        top: 100%;
+        right: -100%; /* Sembunyi di kanan luar layar */
+        background-color: var(--bg);
+        width: 25rem;
+        height: 100vh;
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+    }
+
+    /* Class yang akan dipicu oleh JavaScript */
+    .header .navbar.active {
+        right: 0;
+    }
+
+    .header .navbar a {
+        color: var(--white);
+        display: block;
+        margin: 1.5rem;
+        padding: 0.5rem;
+        font-size: 1.8rem;
+    }
+
+    /* Perbaikan Logo agar tidak pecah/tumpuk */
+    .header .logo {
+        font-size: 1.2rem;
+        max-width: 50%;
+    }
+
+    /* Hero Section di Mobile */
+    .hero {
+        align-items: center; /* Menempatkan teks di tengah secara vertikal */
+        justify-content: center;
+        text-align: center;
+        padding-top: 8rem; /* Memberi ruang agar tidak tertutup Navbar */
+    }
+
+    .hero .content {
+        text-align: center; /* Rata tengah di HP lebih bagus */
+    }
+
+    .hero .content h1 {
+        font-size: 2.5rem; /* Perkecil judul agar tidak memakan layar */
+    }
+
+    .hero .content p {
+        font-size: 1.4rem;
+    }
+
+    /* About Section di Mobile */
+    .about .row {
+        flex-direction: column; /* Gambar di atas, teks di bawah */
+        padding: 1rem;
+    }
+
+    .about .row .about-img img {
+        mask-image: none; /* Hilangkan efek gradient di HP agar wajah terlihat jelas */
+        height: auto;
+    }
+
+    .about .row .content {
+        padding: 2rem 0;
+    }
+}
+
+/* Untuk layar yang sangat kecil (HP jadul) */
+@media (max-width: 450px) {
+    html {
+        font-size: 55%;
+    }
+    
+    .header .logo {
+        font-size: 1.1rem;
+    }
+}
+/* --- RESPONSIVE MOBILE END --- */
+
+
+/* Activities Section */
+
+.activities {
+    padding: 8rem 7% 2rem;
+    background-color: #1a1a1a;
+}
+
+.activities h2 {
+    text-align: center;
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+}
+
+.activities .sub-heading {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 4rem;
+}
+
+.activities .activity-card {
+    margin-bottom: 5rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 3rem;
+}
+
+.activities .activity-title h3 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.activities .gallery {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    margin-top: 2rem;
+}
+
+.activities .gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.activities .gallery img:hover {
+    filter: grayscale(0);
+    transform: scale(1.05);
+    border: 2px solid var(--primary-color);
+}
+
+/* Responsive Activites */
+@media (max-width: 768px) {
+    .activities .gallery {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+/* Anggota Section */
+.anggota {
+    padding: 8rem 7% 2rem;
+    background-color: var(--bg);
+}
+
+.anggota .section-title {
+    text-align: center;
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+}
+
+.anggota .section-title span { color: var(--primary-color);}
+
+.divisi-wrapper {
+    margin-top: 4rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.divisi-wrapper h3 {
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #333;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.card-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 2rem;
+}
+
+.member-card {
+    background: #1a1a1a;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid #333;
+}
+
+/* Animasi Hover */
+.member-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 20px rgba(192,0,0,0.2);
+}
+
+.member-card .img-box {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary-color);
+}
+
+.member-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Keyframes animasi */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive anggota HP */
+@media (max-width: 768px){
+    .card-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 1rem;
+    }
+
+    .member-card{
+        padding: 1rem;
+    }
+
+    .member-card .img-box {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 450px){
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Contact Section */
+.contact {
+    padding: 8rem 7% 2rem;
+}
+
+.contact .row {
+    display: flex;
+    background-color: #222;
+    gap: 2rem;
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.contact .row iframe {
+    flex: 1 1 45rem;
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+    filter: grayscale(1) invert(0.9);
+}
+
+.contact .row form {
+    flex: 1 1 45rem;
+    padding: 1rem;
+}
+
+.contact .row .input-group {
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+    background-color: var(--bg);
+    border: 1px solid #333;
+    padding-left: 2rem;
+    border-radius: 5px;
+}
+
+.contact .row .input-group input,
+.contact .row .input-group textarea {
+    width: 100%;
+    padding: 1.5rem;
+    background: none;
+    color: var(--white);
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.contact .row .input-group textarea {
+    height: 150px;
+    resize: none;
+}
+
+.contact .row form .btn {
+    margin-top: 2rem;
+    display: inline-block;
+    padding: 1rem 3rem;
+    color: var(--white);
+    background-color: var(--primary-color);
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.contact .row form .btn:hover {
+    background-color: #a00000;
+}
+
+/* Responsive Kontak HP */
+@media (max-width: 768px) {
+    .contact .row {
+        flex-direction: column;
+    }
+
+    .contact .row iframe {
+        height: 300px;
+    }
+}
+
+/* footer */
+footer {
+  background-color: var(--primary-color);
+  padding: 3rem 0;
+  text-align: center;
+  margin-top: 5rem;
+}
+
+footer .socials {
+  padding: 1rem 0;
+}
+
+footer .socials a {
+  color: #fff;
+  margin: 1rem;
+}
+
+footer .socials a:hover {
+  color: #000;
+}
+
+footer .links {
+  margin-bottom: 1.4rem;
+}
+
+footer .links a {
+  color: #fff;
+  padding: 0.7rem 1rem;
+}
+
+footer .credit {
+  font-size: 0.8rem;
+}
+
+footer .credit p {
+  color: #fff;
+}
